@@ -1,0 +1,64 @@
+/* Report page */
+
+.report-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 64px;
+}
+
+.report-layout h2 {
+  font-size: 1.25rem;
+}
+
+.report-form {
+  padding: 40px;
+  background: #edf1f7;
+}
+
+/* js/pages/report.js adds one of these when lost or found is chosen */
+.form-lost {
+  background: #ffc2cf;
+}
+
+.form-found {
+  background: #ffd84d;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.form-contact {
+  margin-top: 40px;
+}
+
+.image-preview {
+  width: 120px;
+  height: 120px;
+  margin: 16px 0;
+  object-fit: cover;
+}
+
+.button-wide {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1000px) {
+  .report-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .report-form {
+    padding: 24px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

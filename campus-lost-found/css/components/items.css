@@ -1,0 +1,77 @@
+/* Item cards. The HTML for each card is created in js/components/item-card.js */
+
+.item-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.item {
+  overflow: hidden;
+  overflow-wrap: break-word; /* long emails stay inside the card */
+}
+
+.item-lost {
+  background: #ffc2cf;
+}
+
+.item-found {
+  background: #ffd84d;
+}
+
+.item-photo {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+/* Shown when a report has no photo */
+.item-no-photo {
+  padding-top: 155px;
+  background: #edf1f7;
+  text-align: center;
+}
+
+.item-body {
+  padding: 16px 20px 20px;
+}
+
+/* Lost or Found on the left, date on the right */
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #1b2f8a;
+}
+
+.item-status {
+  font-weight: 700;
+}
+
+.item-detail {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.item .button {
+  margin-top: 16px;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 24px;
+  background: #edf1f7;
+}
+
+@media (max-width: 1000px) {
+  .item-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .item-grid {
+    grid-template-columns: 1fr;
+  }
+}

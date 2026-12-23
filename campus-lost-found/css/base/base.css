@@ -1,0 +1,101 @@
+/* Basic HTML elements */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 90px; /* space for the sticky header */
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #1b2f8a;
+  font-family: "Special Gothic", "Segoe UI", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 16px;
+  font-family: "Special Gothic Expanded One", "Arial Black", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 3.2rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  max-width: 650px;
+  margin: 0 0 16px;
+}
+
+ul {
+  margin: 0 0 24px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #1b2f8a;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Outline for keyboard users */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #1b2f8a;
+  outline-offset: 2px;
+}
+
+/* Hidden above the page until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 20;
+  padding: 8px 16px;
+  background: #ffd84d;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (max-width: 800px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+}

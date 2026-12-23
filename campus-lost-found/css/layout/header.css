@@ -1,0 +1,79 @@
+/* Header and main menu */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid #c3cce3;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  font-family: "Special Gothic Expanded One", "Arial Black", Arial, sans-serif;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.main-nav a {
+  padding: 4px 0;
+  border-bottom: 3px solid #ffffff;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  border-bottom-color: #c3cce3;
+}
+
+.main-nav .active {
+  border-bottom-color: #1b2f8a;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  height: 44px;
+  padding: 0 16px;
+  border: 2px solid #1b2f8a;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1b2f8a;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+/* Small screens: the menu opens under the logo */
+@media (max-width: 800px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+    padding-bottom: 16px;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 10px 0;
+  }
+}

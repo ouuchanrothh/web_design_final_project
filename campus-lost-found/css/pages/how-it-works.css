@@ -1,0 +1,33 @@
+/* How it works page: three numbered steps */
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.step h2 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border: 3px solid #1b2f8a;
+  border-radius: 50%;
+  font-family: "Special Gothic Expanded One", "Arial Black", Arial, sans-serif;
+  line-height: 42px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

@@ -4,30 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn how CampusFind works.">
-  <title>CampusFind | How It Works</title>
+  <title>CampusFind | How it works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&amp;family=Special+Gothic:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+  <script src="js/components/menu.js" defer></script>
 </head>
 <body data-page="how">
-  <header class="site-header"><div class="container nav-wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Find</span></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="browse.html">Browse Items</a><a href="report.html">Report Item</a><a class="active" href="how-it-works.html">How It Works</a><a href="about.html">About</a>
-    </nav>
-  </div></header>
-  <main>
-    <section class="page-banner"><div class="container"><p class="eyebrow">Simple steps, helpful community</p><h1>How CampusFind works</h1><p>From making a report to reconnecting with an item, here's the process.</p></div></section>
-    <section class="section container">
-      <div class="steps-grid">
-        <article class="step-card"><span class="step-number">01</span><span class="step-emoji">✍️</span><h2>Make a report</h2><p>Choose whether you lost or found an item. Add its name, category, location, date, and a useful description.</p></article>
-        <article class="step-card"><span class="step-number">02</span><span class="step-emoji">⌕</span><h2>Search the board</h2><p>Browse reports or use the search and filters to look for an item that matches what you're looking for.</p></article>
-        <article class="step-card"><span class="step-number">03</span><span class="step-emoji">🤝</span><h2>Arrange a return</h2><p>Use the report's contact information to coordinate through a suitable campus channel and verify ownership.</p></article>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">CampusFind</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse items</a>
+        <a href="report.html">Report an item</a>
+        <a href="how-it-works.html" class="active" aria-current="page">How it works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-title">
+      <h1>How it works</h1>
+      <p>Three steps from a report to a return.</p>
+    </section>
+
+    <section class="section-first container">
+      <ol class="steps">
+        <li class="step">
+          <div class="step-number">1</div>
+          <h2>Report it</h2>
+          <p>Say whether you lost or found the item. Add its name, category, location, date and a clear description.</p>
+        </li>
+        <li class="step">
+          <div class="step-number">2</div>
+          <h2>Search the board</h2>
+          <p>Browse the reports, or use the search and filters to look for a match.</p>
+        </li>
+        <li class="step">
+          <div class="step-number">3</div>
+          <h2>Arrange the return</h2>
+          <p>Use the contact details on the report, check who the item belongs to, and agree where to meet.</p>
+        </li>
+      </ol>
+      <div class="button-row">
+        <a class="button" href="report.html">Report an item</a>
+        <a href="browse.html">Browse items</a>
       </div>
     </section>
-    <section class="section soft-section"><div class="container safety-layout"><div><p class="eyebrow">A safer way to reconnect</p><h2>Keep item returns safe.</h2><p>CampusFind is a student project demonstration. Always meet in a public campus area and ask campus staff for help if you are unsure.</p></div><div class="safety-list"><p><span>✓</span> Confirm the item belongs to the person claiming it.</p><p><span>✓</span> Avoid sharing passwords or private account details.</p><p><span>✓</span> Use a public, appropriate campus location.</p><p><span>✓</span> Ask a staff member for help when needed.</p></div></div></section>
-    <section class="section container centered-cta"><p class="eyebrow">Ready to help?</p><h2>Every report makes a difference.</h2><a class="btn btn-primary" href="report.html">Make a report →</a></section>
+
+    <section class="section section-quiet">
+      <div class="container columns">
+        <div>
+          <h2>Returning an item safely</h2>
+          <p>CampusFind is a student project, so nobody checks the reports for you. If you're unsure about a return, ask campus staff for help.</p>
+        </div>
+        <ul>
+          <li>Confirm the item belongs to the person claiming it.</li>
+          <li>Meet in a public place on campus.</li>
+          <li>Don't share passwords or private account details.</li>
+          <li>Ask a staff member to be there if you'd feel safer.</li>
+        </ul>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Find</span></span></a><p>Helping campus belongings find their way home.</p><span>Student project · CADT</span></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">CampusFind</a>
+      <p>A student project at CADT. Not an official CADT service.</p>
+    </div>
+  </footer>
 </body>
 </html>

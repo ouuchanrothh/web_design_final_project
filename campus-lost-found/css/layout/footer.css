@@ -1,0 +1,27 @@
+/* Footer */
+
+.site-footer {
+  padding: 40px 0;
+  background: #1b2f8a;
+  color: #ffffff;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+.site-footer a:focus {
+  outline-color: #ffffff;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}

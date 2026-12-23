@@ -1,0 +1,31 @@
+/* Browse page: search and filters */
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  padding: 24px;
+  background: #edf1f7;
+}
+
+.filters .field {
+  margin-bottom: 0;
+}
+
+.results-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.results-line h2 {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 800px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

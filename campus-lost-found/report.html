@@ -4,59 +4,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Submit a lost or found item report.">
-  <title>CampusFind | Report an Item</title>
+  <title>CampusFind | Report an item</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&amp;family=Special+Gothic:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+  <script src="js/components/menu.js" defer></script>
+  <script src="js/base/helpers.js" defer></script>
+  <script src="js/base/storage.js" defer></script>
+  <script src="js/pages/report-photo.js" defer></script>
+  <script src="js/pages/report.js" defer></script>
 </head>
 <body data-page="report">
-  <header class="site-header"><div class="container nav-wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Find</span></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="browse.html">Browse Items</a><a class="active" href="report.html">Report Item</a><a href="how-it-works.html">How It Works</a><a href="about.html">About</a>
-    </nav>
-  </div></header>
-  <main>
-    <section class="page-banner"><div class="container"><p class="eyebrow">Help the community</p><h1>Make a report</h1><p>Share a few details so the right person can recognize the item.</p></div></section>
-    <section class="section container form-layout">
-      <div class="form-intro"><p class="eyebrow">Before you submit</p><h2>Small details<br>make a big difference.</h2><p>Include a clear description and the place where the item was last seen or found. For privacy, do not post passwords, student IDs, or other sensitive details.</p><div class="tip-card"><span class="tip-icon">✦</span><div><strong>Helpful tip</strong><p>For a found item, keep it in a safe place and arrange the return through an appropriate campus contact.</p></div></div></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">CampusFind</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse items</a>
+        <a href="report.html" class="active" aria-current="page">Report an item</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-title">
+      <h1>Report an item</h1>
+      <p>A few clear details help the right person recognise it.</p>
+    </section>
+
+    <section class="section-first container report-layout">
+      <div>
+        <h2>What helps</h2>
+        <ul>
+          <li>The colour, brand and any marks or stickers.</li>
+          <li>The exact place, such as a room number or floor.</li>
+          <li>A photo, if you have one.</li>
+        </ul>
+        <h2>What to leave out</h2>
+        <ul>
+          <li>Passwords and student ID numbers.</li>
+          <li>For a found item, one detail only the owner would know. Ask them for it later.</li>
+        </ul>
+      </div>
+
       <form id="report-form" class="report-form" novalidate>
-        <h2>Item information</h2>
-        <p class="form-subtitle">Fields marked with * are required.</p>
-        <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+        <div id="form-message" class="form-message" role="alert"></div>
+
+        <h2>The item</h2>
+        <p>Fields marked with * are required.</p>
+
         <div class="form-row">
-          <div class="form-group"><label for="report-type">Report type *</label><select id="report-type" required><option value="">Choose one</option><option value="Lost">I lost an item</option><option value="Found">I found an item</option></select><small class="field-error" id="type-error"></small></div>
-          <div class="form-group"><label for="item-name">Item name *</label><input id="item-name" type="text" maxlength="60" placeholder="e.g. Black water bottle" required><small class="field-error" id="name-error"></small></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label for="item-category">Category *</label><select id="item-category" required><option value="">Choose category</option><option>Electronics</option><option>Bags</option><option>Books & Stationery</option><option>Accessories</option><option>Other</option></select><small class="field-error" id="category-error"></small></div>
-          <div class="form-group"><label for="item-date">Date *</label><input id="item-date" type="date" required><small class="field-error" id="date-error"></small></div>
-        </div>
-        <div class="form-group"><label for="item-location">Location *</label><input id="item-location" type="text" maxlength="100" placeholder="e.g. Library, second floor" required><small class="field-error" id="location-error"></small></div>
-        <div class="form-group"><label for="item-description">Description *</label><textarea id="item-description" rows="4" maxlength="400" placeholder="Describe the item, including its colour or identifying features…" required></textarea><small class="field-error" id="description-error"></small></div>
-        <div class="form-group">
-          <label for="item-image">Item photo (optional)</label>
-          <label class="upload-area" for="item-image">
-            <span class="upload-icon" aria-hidden="true">＋</span>
-            <strong>Choose a photo</strong>
-            <span>JPG, PNG, GIF or WebP · Maximum 1 MB</span>
-          </label>
-          <input class="file-input" id="item-image" type="file" accept="image/*">
-          <div id="image-preview-wrap" class="image-preview-wrap" hidden>
-            <img id="image-preview" src="" alt="Preview of the selected item photo">
-            <button id="remove-image" class="remove-image" type="button">Remove photo</button>
+          <div class="field">
+            <label class="label" for="report-type">Lost or found? *</label>
+            <select class="input" id="report-type" aria-describedby="type-error" required>
+              <option value="">Choose one</option>
+              <option value="Lost">I lost an item</option>
+              <option value="Found">I found an item</option>
+            </select>
+            <span class="field-error" id="type-error"></span>
           </div>
-          <small class="field-error" id="image-error"></small>
+          <div class="field">
+            <label class="label" for="item-name">Item name *</label>
+            <input class="input" id="item-name" type="text" maxlength="60" placeholder="Black water bottle" aria-describedby="name-error" required>
+            <span class="field-error" id="name-error"></span>
+          </div>
         </div>
+
         <div class="form-row">
-          <div class="form-group"><label for="contact-name">Your name *</label><input id="contact-name" type="text" maxlength="60" placeholder="Your name" required><small class="field-error" id="contact-name-error"></small></div>
-          <div class="form-group"><label for="contact-info">Contact method *</label><input id="contact-info" type="text" maxlength="100" placeholder="School email or suitable contact" required><small class="field-error" id="contact-error"></small></div>
+          <div class="field">
+            <label class="label" for="item-category">Category *</label>
+            <select class="input" id="item-category" aria-describedby="category-error" required>
+              <option value="">Choose a category</option>
+              <option>Electronics</option>
+              <option>Bags</option>
+              <option>Books &amp; Stationery</option>
+              <option>Accessories</option>
+              <option>Other</option>
+            </select>
+            <span class="field-error" id="category-error"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="item-date">Date lost or found *</label>
+            <input class="input" id="item-date" type="date" aria-describedby="date-error" required>
+            <span class="field-error" id="date-error"></span>
+          </div>
         </div>
-        <button class="btn btn-primary btn-full" type="submit">Submit report <span aria-hidden="true">→</span></button>
-        <p class="form-footnote">Demo note: reports are stored in this browser only using localStorage.</p>
+
+        <div class="field">
+          <label class="label" for="item-location">Location *</label>
+          <input class="input" id="item-location" type="text" maxlength="100" placeholder="Library, second floor" aria-describedby="location-error" required>
+          <span class="field-error" id="location-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="label" for="item-description">Description *</label>
+          <textarea class="input input-tall" id="item-description" rows="4" maxlength="400" aria-describedby="description-error" required></textarea>
+          <span class="field-error" id="description-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="label" for="item-image">Photo (optional)</label>
+          <input class="input input-file" id="item-image" type="file" accept="image/*" aria-describedby="image-help image-error">
+          <p class="field-help" id="image-help">JPG, PNG, GIF or WebP, up to 1 MB</p>
+          <div id="image-preview-wrap" hidden>
+            <img class="image-preview" id="image-preview" src="" alt="Preview of the selected item photo">
+            <button id="remove-image" class="button button-outline" type="button">Remove photo</button>
+          </div>
+          <span class="field-error" id="image-error" role="alert"></span>
+        </div>
+
+        <h2 class="form-contact">How to reach you</h2>
+
+        <div class="form-row">
+          <div class="field">
+            <label class="label" for="contact-name">Your name *</label>
+            <input class="input" id="contact-name" type="text" maxlength="60" autocomplete="name" aria-describedby="contact-name-error" required>
+            <span class="field-error" id="contact-name-error"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="contact-info">Contact method *</label>
+            <input class="input" id="contact-info" type="text" maxlength="100" placeholder="School email or phone" aria-describedby="contact-help contact-error" required>
+            <p class="field-help" id="contact-help">Shown on your report so people can reach you.</p>
+            <span class="field-error" id="contact-error"></span>
+          </div>
+        </div>
+
+        <button class="button button-wide" type="submit">Submit report</button>
+        <p class="field-help">This is a demo. Reports are saved only in this browser.</p>
       </form>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Find</span></span></a><p>Helping campus belongings find their way home.</p><span>Student project · CADT</span></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">CampusFind</a>
+      <p>A student project at CADT. Not an official CADT service.</p>
+    </div>
+  </footer>
 </body>
 </html>

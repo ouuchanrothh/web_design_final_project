@@ -1,0 +1,40 @@
+/* Buttons */
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid #1b2f8a;
+  border-radius: 4px;
+  background: #1b2f8a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #12205f;
+}
+
+/* Quieter button for less important actions */
+.button-outline {
+  background: none;
+  color: #1b2f8a;
+}
+
+.button-outline:hover {
+  background: #1b2f8a;
+  color: #ffffff;
+}
+
+/* A button with a link next to it */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
