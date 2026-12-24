@@ -11,6 +11,15 @@ const requiredFields = {
   "contact-info": "Please enter a contact method."
 };
 
+// Today's date as YYYY-MM-DD in local time, used to block future dates in the date picker
+function getTodayDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 // The form turns pink for lost and yellow for found (see css/pages/report.css)
 function updateFormColour() {
   const form = document.getElementById("report-form");
@@ -39,9 +48,12 @@ function checkForm() {
 
   // A date is in the future if its midnight, in local time, has not happened yet
   const date = getValue("item-date");
-  if (date && new Date(date + "T00:00") > new Date()) {
-    setError("item-date", "Please choose today or an earlier date.");
-    isValid = false;
+  if (date) {
+    const [year, month, day] = date.split("-").map(Number);
+    if (new Date(year, month - 1, day) > new Date()) {
+      setError("item-date", "Please choose today or an earlier date.");
+      isValid = false;
+    }
   }
 
   return isValid;
@@ -91,6 +103,7 @@ function submitReport(event) {
 }
 
 function setupReportPage() {
+  document.getElementById("item-date").max = getTodayDate();
   document.getElementById("report-type").addEventListener("change", updateFormColour);
   document.getElementById("item-image").addEventListener("change", choosePhoto);
   document.getElementById("remove-image").addEventListener("click", removePhoto);

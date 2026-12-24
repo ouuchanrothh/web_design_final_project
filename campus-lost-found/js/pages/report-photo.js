@@ -9,7 +9,7 @@ function choosePhoto() {
   if (!file) return;
 
   let problem = "";
-  if (file.size > 1024 * 1024) problem = "Please choose an image smaller than 1 MB.";
+  if (file.size > 10 * 1024 * 1024) problem = "Please choose an image smaller than 10 MB.";
   if (!file.type.startsWith("image/")) problem = "Please choose an image file.";
   if (problem) {
     removePhoto();
@@ -17,16 +17,22 @@ function choosePhoto() {
     return;
   }
 
-  const reader = new FileReader();
-  reader.onload = () => {
-    photoData = reader.result;
+  // Make the photo 800px wide so it fits in localStorage
+  const image = new Image();
+  image.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 800;
+    canvas.height = 800 * image.height / image.width;
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    photoData = canvas.toDataURL("image/jpeg");
     document.getElementById("image-preview").src = photoData;
     document.getElementById("image-preview-wrap").hidden = false;
   };
-  reader.onerror = () => {
+  image.onerror = () => {
     error.textContent = "The image could not be read. Please try another file.";
   };
-  reader.readAsDataURL(file);
+  image.src = URL.createObjectURL(file);
 }
 
 function removePhoto() {
