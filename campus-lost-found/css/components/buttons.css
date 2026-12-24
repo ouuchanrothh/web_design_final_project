@@ -1,5 +1,3 @@
-/* Buttons */
-
 .button {
   display: inline-block;
   padding: 10px 20px;
@@ -20,7 +18,6 @@
   background: #12205f;
 }
 
-/* Quieter button for less important actions */
 .button-outline {
   background: none;
   color: #1b2f8a;
@@ -31,7 +28,6 @@
   color: #ffffff;
 }
 
-/* A button with a link next to it */
 .button-row {
   display: flex;
   flex-wrap: wrap;

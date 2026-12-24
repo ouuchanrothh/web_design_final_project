@@ -1,5 +1,3 @@
-/* How it works page: three numbered steps */
-
 .steps {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;

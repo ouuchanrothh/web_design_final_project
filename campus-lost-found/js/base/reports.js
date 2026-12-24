@@ -1,5 +1,3 @@
-// The example reports, and the function that gets every report
-
 const starterItems = [
   {
     id: 1,
@@ -75,7 +73,6 @@ const starterItems = [
   }
 ];
 
-// All reports, newest first. Each one also gets returned: true or false
 function getReports() {
   const allReports = [...readList(REPORTS_KEY), ...starterItems];
   const returnedIds = readList(RETURNED_KEY);

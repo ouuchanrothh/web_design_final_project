@@ -1,14 +1,3 @@
-/* CampusFind styles
-   This file only loads the other CSS files. Each file does one job.
-
-   Colours used in the site:
-   #1b2f8a  blue    text, borders and buttons
-   #ffc2cf  pink    lost items
-   #ffd84d  yellow  found items
-   #edf1f7  grey    quiet background areas
-   #a3123a  red     form errors
-*/
-
 @import "base/base.css";
 
 @import "layout/header.css";

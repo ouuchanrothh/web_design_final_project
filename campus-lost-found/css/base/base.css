@@ -1,11 +1,9 @@
-/* Basic HTML elements */
-
 * {
   box-sizing: border-box;
 }
 
 html {
-  scroll-padding-top: 90px; /* space for the sticky header */
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -66,7 +64,6 @@ a:hover {
   text-decoration: none;
 }
 
-/* Outline for keyboard users */
 a:focus,
 button:focus,
 input:focus,
@@ -76,7 +73,6 @@ textarea:focus {
   outline-offset: 2px;
 }
 
-/* Hidden above the page until a keyboard user tabs to it */
 .skip-link {
   position: absolute;
   top: -100px;

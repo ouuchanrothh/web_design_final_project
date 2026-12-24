@@ -1,5 +1,3 @@
-/* Report page */
-
 .report-layout {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -15,7 +13,6 @@
   background: #edf1f7;
 }
 
-/* js/pages/report.js adds one of these when lost or found is chosen */
 .form-lost {
   background: #ffc2cf;
 }

@@ -1,5 +1,3 @@
-// Report page: checking and saving the form
-
 const requiredFields = {
   "report-type": "Please choose whether the item is lost or found.",
   "item-name": "Please enter the item name.",
@@ -11,7 +9,6 @@ const requiredFields = {
   "contact-info": "Please enter a contact method."
 };
 
-// Today's date as YYYY-MM-DD in local time, used to block future dates in the date picker
 function getTodayDate() {
   const today = new Date();
   const year = today.getFullYear();
@@ -20,7 +17,6 @@ function getTodayDate() {
   return `${year}-${month}-${day}`;
 }
 
-// The form turns pink for lost and yellow for found (see css/pages/report.css)
 function updateFormColour() {
   const form = document.getElementById("report-form");
   const type = getValue("report-type");
@@ -28,7 +24,6 @@ function updateFormColour() {
   form.classList.toggle("form-found", type === "Found");
 }
 
-// Shows an error under a field. An empty message clears the error.
 function setError(id, message) {
   const field = document.getElementById(id);
   const hasError = message !== "";
@@ -46,7 +41,6 @@ function checkForm() {
     if (isEmpty) isValid = false;
   }
 
-  // A date is in the future if its midnight, in local time, has not happened yet
   const date = getValue("item-date");
   if (date) {
     const [year, month, day] = date.split("-").map(Number);
@@ -59,7 +53,6 @@ function checkForm() {
   return isValid;
 }
 
-// type is "error" or "success"
 function showMessage(type, message) {
   const box = document.getElementById("form-message");
   box.className = "form-message " + type;
@@ -68,7 +61,7 @@ function showMessage(type, message) {
 }
 
 function submitReport(event) {
-  event.preventDefault(); // stops the page from reloading
+  event.preventDefault();
 
   if (!checkForm()) {
     showMessage("error", "Some details are missing or need changing. Check the fields marked below.");

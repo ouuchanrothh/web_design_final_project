@@ -1,5 +1,3 @@
-// The phone menu, used on every page
-
 function setupMenu() {
   const button = document.querySelector(".menu-toggle");
   const menu = document.querySelector(".main-nav");

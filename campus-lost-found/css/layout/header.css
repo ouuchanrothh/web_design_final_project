@@ -1,5 +1,3 @@
-/* Header and main menu */
-
 .site-header {
   position: sticky;
   top: 0;
@@ -56,7 +54,6 @@
   cursor: pointer;
 }
 
-/* Small screens: the menu opens under the logo */
 @media (max-width: 800px) {
   .menu-toggle {
     display: block;

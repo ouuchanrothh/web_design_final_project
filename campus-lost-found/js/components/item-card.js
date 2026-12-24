@@ -1,6 +1,3 @@
-// Creates the HTML for one item card (see css/components/items.css)
-
-// Makes typed text safe to put in the page
 function escapeHTML(text) {
   return text
     .replaceAll("&", "&amp;")
@@ -10,7 +7,6 @@ function escapeHTML(text) {
     .replaceAll("'", "&#039;");
 }
 
-// Changes 2026-12-18 to 18 Dec 2026
 function formatDate(date) {
   const options = { day: "numeric", month: "short", year: "numeric" };
   return new Date(date + "T00:00").toLocaleDateString("en-GB", options);
@@ -24,7 +20,6 @@ function createItemCard(item, showReturnButton) {
     photoHTML = `<img class="item-photo" src="${photo}" alt="Photo of ${escapeHTML(item.name)}" loading="lazy">`;
   }
 
-  // A returned item shows a tick. If it is not returned yet, its owner sees the button.
   let returnHTML = "";
   if (item.returned) {
     returnHTML = `

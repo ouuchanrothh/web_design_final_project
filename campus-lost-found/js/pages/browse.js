@@ -1,5 +1,3 @@
-// Browse page: search, filters and returned items
-
 function showBrowseItems() {
   const keyword = getValue("search-input").toLowerCase();
   const type = getValue("type-filter");
@@ -18,7 +16,6 @@ function showBrowseItems() {
   document.getElementById("results-count").textContent =
     `Showing ${matches.length} ${matches.length === 1 ? "item" : "items"}`;
 
-  // Reports made in this browser are yours, so only those get the "Mark as returned" button
   const myIds = readList(REPORTS_KEY).map((report) => report.id);
 
   const list = document.getElementById("browse-items");
@@ -33,7 +30,7 @@ function showBrowseItems() {
 
 function markAsReturned(event) {
   const id = event.target.dataset.id;
-  if (!id) return; // the click was not on a "Mark as returned" button
+  if (!id) return;
 
   if (
     confirm(

@@ -1,5 +1,3 @@
-/* Item cards. The HTML for each card is created in js/components/item-card.js */
-
 .item-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -8,7 +6,7 @@
 
 .item {
   overflow: hidden;
-  overflow-wrap: break-word; /* long emails stay inside the card */
+  overflow-wrap: break-word;
 }
 
 .item-lost {
@@ -25,7 +23,6 @@
   object-fit: cover;
 }
 
-/* Shown when a report has no photo */
 .item-no-photo {
   padding-top: 155px;
   background: #edf1f7;
@@ -36,7 +33,6 @@
   padding: 16px 20px 20px;
 }
 
-/* Lost or Found on the left, date on the right */
 .item-top {
   display: flex;
   justify-content: space-between;
@@ -58,7 +54,6 @@
   margin-top: 16px;
 }
 
-/* The tick and the word "Returned", in the same place as the button */
 .item-returned {
   display: flex;
   align-items: center;

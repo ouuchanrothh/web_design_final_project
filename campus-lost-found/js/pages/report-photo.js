@@ -1,6 +1,4 @@
-// Report page: choosing and removing a photo
-
-let photoData = ""; // the chosen photo, saved as text
+let photoData = "";
 
 function choosePhoto() {
   const error = document.getElementById("image-error");
@@ -17,7 +15,6 @@ function choosePhoto() {
     return;
   }
 
-  // Make the photo 800px wide so it fits in localStorage
   const image = new Image();
   image.onload = () => {
     const canvas = document.createElement("canvas");
