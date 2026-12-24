@@ -24,9 +24,16 @@ function createItemCard(item, showReturnButton) {
     photoHTML = `<img class="item-photo" src="${photo}" alt="Photo of ${escapeHTML(item.name)}" loading="lazy">`;
   }
 
-  let buttonHTML = "";
-  if (showReturnButton) {
-    buttonHTML = `<button class="button button-outline" type="button" data-id="${item.id}">Mark as returned</button>`;
+  // A returned item shows a tick. If it is not returned yet, its owner sees the button.
+  let returnHTML = "";
+  if (item.returned) {
+    returnHTML = `
+      <p class="item-returned">
+        <svg class="item-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>
+        Returned
+      </p>`;
+  } else if (showReturnButton) {
+    returnHTML = `<button class="button button-outline" type="button" data-id="${item.id}">Mark as returned</button>`;
   }
 
   return `
@@ -42,7 +49,7 @@ function createItemCard(item, showReturnButton) {
         <p class="item-detail"><strong>Where:</strong> ${escapeHTML(item.location)}</p>
         <p class="item-detail"><strong>Category:</strong> ${escapeHTML(item.category)}</p>
         <p class="item-detail"><strong>Contact:</strong> ${escapeHTML(item.contactName)}<br>${escapeHTML(item.contactInfo)}</p>
-        ${buttonHTML}
+        ${returnHTML}
       </div>
     </article>`;
 }

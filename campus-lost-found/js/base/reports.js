@@ -75,9 +75,9 @@ const starterItems = [
   }
 ];
 
-// All reports, newest first, without the returned ones
+// All reports, newest first. Each one also gets returned: true or false
 function getReports() {
   const allReports = [...readList(REPORTS_KEY), ...starterItems];
   const returnedIds = readList(RETURNED_KEY);
-  return allReports.filter(item => !returnedIds.includes(item.id));
+  return allReports.map(item => ({ ...item, returned: returnedIds.includes(item.id) }));
 }

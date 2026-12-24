@@ -1,14 +1,15 @@
 // Browse page: search, filters and returned items
 
 function showBrowseItems() {
-  const words = getValue("search-input").toLowerCase().split(" ");
+  const keyword = getValue("search-input").toLowerCase();
   const type = getValue("type-filter");
   const category = getValue("category-filter");
 
   const matches = getReports().filter((item) => {
-    const text = `${item.name} ${item.location} ${item.category}`.toLowerCase();
+    const text =
+      `${item.name} ${item.description} ${item.location} ${item.category}`.toLowerCase();
     return (
-      words.every((word) => text.includes(word)) &&
+      text.includes(keyword) &&
       (type === "all" || item.type === type) &&
       (category === "all" || item.category === category)
     );
@@ -17,9 +18,14 @@ function showBrowseItems() {
   document.getElementById("results-count").textContent =
     `Showing ${matches.length} ${matches.length === 1 ? "item" : "items"}`;
 
+  // Reports made in this browser are yours, so only those get the "Mark as returned" button
+  const myIds = readList(REPORTS_KEY).map((report) => report.id);
+
   const list = document.getElementById("browse-items");
   if (matches.length > 0) {
-    list.innerHTML = matches.map(item => createItemCard(item, true)).join("");
+    list.innerHTML = matches
+      .map((item) => createItemCard(item, myIds.includes(item.id)))
+      .join("");
   } else {
     list.innerHTML = `<p class="empty-state">Nothing matches yet. Try fewer words or another category, or <a href="report.html">report the item</a> so others can look out for it.</p>`;
   }
@@ -31,7 +37,7 @@ function markAsReturned(event) {
 
   if (
     confirm(
-      "Has this item been safely returned to its owner? It will be removed from the list.",
+      "Has this item been safely returned to its owner? It will stay on the board with a tick.",
     )
   ) {
     saveList(RETURNED_KEY, [...readList(RETURNED_KEY), Number(id)]);

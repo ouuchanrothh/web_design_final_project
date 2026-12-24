@@ -58,6 +58,26 @@
   margin-top: 16px;
 }
 
+/* The tick and the word "Returned", in the same place as the button */
+.item-returned {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
+.item-tick {
+  width: 32px;
+  height: 32px;
+  background: #1b2f8a;
+  border-radius: 50%;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
 .empty-state {
   margin: 0;
   padding: 24px;
