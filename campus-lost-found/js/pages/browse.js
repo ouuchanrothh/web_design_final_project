@@ -1,15 +1,17 @@
 // Browse page: search, filters and returned items
 
 function showBrowseItems() {
-  const keyword = getValue("search-input").toLowerCase();
+  const words = getValue("search-input").toLowerCase().split(" ");
   const type = getValue("type-filter");
   const category = getValue("category-filter");
 
-  const matches = getReports().filter(item => {
-    const text = `${item.name} ${item.description} ${item.location} ${item.category}`.toLowerCase();
-    return text.includes(keyword)
-      && (type === "all" || item.type === type)
-      && (category === "all" || item.category === category);
+  const matches = getReports().filter((item) => {
+    const text = `${item.name} ${item.location} ${item.category}`.toLowerCase();
+    return (
+      words.every((word) => text.includes(word)) &&
+      (type === "all" || item.type === type) &&
+      (category === "all" || item.category === category)
+    );
   });
 
   document.getElementById("results-count").textContent =
@@ -17,7 +19,7 @@ function showBrowseItems() {
 
   const list = document.getElementById("browse-items");
   if (matches.length > 0) {
-    list.innerHTML = matches.map(item => createItemCard(item, true)).join("");
+    list.innerHTML = matches.map((item) => createItemCard(item, true)).join("");
   } else {
     list.innerHTML = `<p class="empty-state">Nothing matches yet. Try fewer words or another category, or <a href="report.html">report the item</a> so others can look out for it.</p>`;
   }
@@ -27,17 +29,29 @@ function markAsReturned(event) {
   const id = event.target.dataset.id;
   if (!id) return; // the click was not on a "Mark as returned" button
 
-  if (confirm("Has this item been safely returned to its owner? It will be removed from the list.")) {
+  if (
+    confirm(
+      "Has this item been safely returned to its owner? It will be removed from the list.",
+    )
+  ) {
     saveList(RETURNED_KEY, [...readList(RETURNED_KEY), Number(id)]);
     showBrowseItems();
   }
 }
 
 function setupBrowsePage() {
-  document.getElementById("search-input").addEventListener("input", showBrowseItems);
-  document.getElementById("type-filter").addEventListener("change", showBrowseItems);
-  document.getElementById("category-filter").addEventListener("change", showBrowseItems);
-  document.getElementById("browse-items").addEventListener("click", markAsReturned);
+  document
+    .getElementById("search-input")
+    .addEventListener("input", showBrowseItems);
+  document
+    .getElementById("type-filter")
+    .addEventListener("change", showBrowseItems);
+  document
+    .getElementById("category-filter")
+    .addEventListener("change", showBrowseItems);
+  document
+    .getElementById("browse-items")
+    .addEventListener("click", markAsReturned);
 
   chooseTypeFromLink("type-filter");
   showBrowseItems();
