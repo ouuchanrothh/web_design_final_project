@@ -15,12 +15,9 @@ function showBrowseItems() {
   document.getElementById("results-count").textContent =
     `Showing ${matches.length} ${matches.length === 1 ? "item" : "items"}`;
 
-  // Reports made in this browser are yours, so only those get the "Mark as returned" button
-  const myIds = readList(REPORTS_KEY).map(report => report.id);
-
   const list = document.getElementById("browse-items");
   if (matches.length > 0) {
-    list.innerHTML = matches.map(item => createItemCard(item, myIds.includes(item.id))).join("");
+    list.innerHTML = matches.map(item => createItemCard(item, true)).join("");
   } else {
     list.innerHTML = `<p class="empty-state">Nothing matches yet. Try fewer words or another category, or <a href="report.html">report the item</a> so others can look out for it.</p>`;
   }
